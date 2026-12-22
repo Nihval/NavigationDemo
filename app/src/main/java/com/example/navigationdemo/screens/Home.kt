@@ -24,10 +24,14 @@ fun Screen(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-fun Home(onNavigation: (NavKey) -> Unit) {
+fun Home(onNavigation: (NavKey) -> Unit, direct: Boolean, setDirect: (Boolean) -> Unit) {
     var userName by rememberSaveable { mutableStateOf("") }
     Screen {
         CustomTextField("Enter your name", userName) { userName = it }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = direct, onCheckedChange = setDirect)
+            Text("«Назад» сразу на главный экран")
+        }
         Button(onClick = { onNavigation(WelcomeScreen(userName.trim())) },
             enabled = userName.isNotBlank()) { Text("Register") }
     }

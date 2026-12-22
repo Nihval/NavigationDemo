@@ -40,11 +40,13 @@ fun MainScreen() {
     val onClearBackStack: () -> Unit = {
         while (backStack.size > 1) backStack.removeLastOrNull()
     }
+    var direct by rememberSaveable { mutableStateOf(true) }
     NavDisplay(
         backStack = backStack,
-        onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+        onBack = { if (direct) onClearBackStack()
+            else if (backStack.size > 1) backStack.removeLastOrNull() },
         entryProvider = entryProvider {
-            entry<HomeScreen> { Home(onNavigation) }
+            entry<HomeScreen> { Home(onNavigation, direct) { direct = it } }
             entry<WelcomeScreen> { key -> Welcome(onNavigation, key.name) }
             entry<ProfileScreen> { Profile(onClearBackStack) }
         }
