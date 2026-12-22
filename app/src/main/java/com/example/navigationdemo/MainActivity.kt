@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.navigationdemo.screens.Home
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -31,4 +32,10 @@ fun App() {
 }
 
 @Composable
-fun MainScreen() { Text("NavigationDemo") }
+fun MainScreen() {
+    var info by remember { mutableStateOf("") }
+    Column {
+        Text(info)
+        Home { info = it.toString() }
+    }
+}
