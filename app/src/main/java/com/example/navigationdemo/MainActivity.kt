@@ -9,7 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.navigationdemo.screens.Home
+import androidx.navigation3.runtime.*
+import androidx.navigation3.ui.NavDisplay
+import com.example.navigationdemo.screens.*
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,9 +35,18 @@ fun App() {
 
 @Composable
 fun MainScreen() {
-    var info by remember { mutableStateOf("") }
-    Column {
-        Text(info)
-        Home { info = it.toString() }
+    val backStack = rememberNavBackStack(HomeScreen)
+    val onNavigation: (NavKey) -> Unit = { backStack.add(it) }
+    val onClearBackStack: () -> Unit = {
+        while (backStack.size > 1) backStack.removeLastOrNull()
     }
+    NavDisplay(
+        backStack = backStack,
+        onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+        entryProvider = entryProvider {
+            entry<HomeScreen> { Home(onNavigation) }
+            entry<WelcomeScreen> { key -> Welcome(onNavigation, key.name) }
+            entry<ProfileScreen> { Profile(onClearBackStack) }
+        }
+    )
 }
